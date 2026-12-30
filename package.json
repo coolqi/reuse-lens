@@ -2,7 +2,7 @@
   "name": "reuse-lens",
   "version": "0.1.0",
   "private": true,
-  "description": "Local evidence for React component reuse decisions",
+  "description": "帮助 AI 编程助手在 React + TypeScript 项目中发现并复用已有组件。Local MCP server and Skill for finding and reusing React components.",
   "license": "MIT",
   "type": "module",
   "engines": {

@@ -1,5 +1,15 @@
 # Reuse Lens
 
+**让 AI 编程助手先查项目里已有的 React 组件，再决定怎么写。**
+
+Reuse Lens 面向使用 React 和 TypeScript 的前端团队。本地只读 MCP 服务查找候选组件，核对当前项目能导入的组件和可用属性。[配套 Skill](skills/component-reuse/SKILL.md) 引导 AI 结合项目规范和真实用例，判断该直接复用、组合现有组件，还是先向开发者确认缺少的能力。
+
+例如，输入框里已有 `100`，按两次 `5`，你希望得到 `55` 还是 `10055`？两个组件都接受 `initial: string`，但首次输入一个覆盖、一个追加。Reuse Lens 能帮 AI 找到[对应源码](examples/custom-library/AmountInput.tsx)和[交互测试](test/examples.test.ts)，核对这类仅凭属性看不出的差异。
+
+[快速体验（无需 AI 账号）](#try-the-repository-without-an-ai-account) · [接入 AI 编程助手](#connect-a-coding-agent)
+
+## Overview
+
 Choose React components using evidence from the app you are editing. A local, read-only MCP server looks up candidates and types. A [Skill](skills/component-reuse/SKILL.md) guides your coding agent through project rules, examples and behavioral gaps.
 
 **Example:** two controls both accept `initial: string`. Starting at 100, pressing 5 twice produces **5 → 55** with ReplaceAmount and **1005 → 10055** with AppendAmount. Types alone cannot answer this question. Compare the [implementations](examples/custom-library/AmountInput.tsx) and [interaction tests](test/examples.test.ts).
