@@ -21,6 +21,8 @@
     "examples",
     "test",
     "scripts/demo.mjs",
+    "scripts/playground.mjs",
+    "playground",
     "tsconfig.json",
     "src",
     "pnpm-lock.yaml"
@@ -31,7 +33,8 @@
     "start": "node dist/server.js",
     "prepack": "pnpm run build",
     "check": "tsc -p examples/tsconfig.json && pnpm test",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "build:demo": "tsc -p playground/tsconfig.json && pnpm run build && node scripts/playground.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1",
@@ -45,6 +48,7 @@
     "@types/react": "18",
     "@types/react-dom": "18",
     "antd": "5",
+    "esbuild": "0.25.12",
     "jsdom": "26",
     "prettier": "3",
     "react": "18",

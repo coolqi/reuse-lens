@@ -1,0 +1,399 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f6fb;
+  color: #1f2430;
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    sans-serif;
+  --blue: #134ceb;
+  --edge: #d7dde8;
+  --soft: #eef4ff;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--edge);
+}
+main,
+nav {
+  width: min(1120px, 94%);
+  margin: auto;
+}
+nav,
+.row,
+.switch,
+.tabs,
+strong,
+button,
+a,
+label,
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav {
+  height: 64px;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+}
+strong svg,
+.tabs svg {
+  color: var(--blue);
+}
+nav span {
+  padding-left: 18px;
+  border-left: 1px solid var(--edge);
+  margin-left: 10px;
+  color: #4f5868;
+}
+nav button,
+.reset,
+.copy {
+  margin-left: auto;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+  background: white;
+  padding: 8px 14px;
+  min-height: 40px;
+  min-width: 0;
+}
+button {
+  justify-content: center;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+button:active {
+  background: #e6efff;
+}
+button:disabled {
+  opacity: 0.45;
+}
+a {
+  display: inline-flex;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--blue);
+  font-weight: 500;
+  gap: 4px;
+}
+a svg {
+  width: 16px;
+}
+a:hover {
+  text-decoration: underline;
+}
+nav button,
+nav a,
+.reset,
+.copy {
+  font-size: 14px;
+}
+nav button,
+.copy {
+  border: 0;
+}
+nav a {
+  color: #1f2430;
+}
+main {
+  padding: 12px 0 24px;
+}
+.switch {
+  gap: 28px;
+}
+.switch button,
+.tabs button {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: #4f5868;
+  border-bottom: 3px solid transparent;
+  padding: 14px 3px;
+  font-weight: 500;
+}
+.switch button {
+  font-size: 17px;
+}
+.switch button[aria-pressed="true"],
+.tabs button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+article,
+.details {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e1e5ee;
+  margin-top: 16px;
+}
+article {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+}
+section,
+aside {
+  padding: 24px 30px;
+  min-width: 0;
+}
+aside {
+  border-left: 1px solid var(--edge);
+}
+h1,
+h2 {
+  font-size: 20px;
+  margin: 0;
+  line-height: 36px;
+}
+p,
+footer,
+.trace,
+small {
+  color: #596376;
+  font-size: 14px;
+  margin: 4px 0 14px;
+}
+.reset {
+  border: 0;
+  color: var(--blue);
+  padding: 0;
+  min-height: 36px;
+}
+label {
+  gap: 16px;
+  font-size: 14px;
+  margin: 14px 0;
+}
+label input {
+  width: 118px;
+  min-height: 34px;
+  padding: 4px 10px;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.compare > div {
+  min-width: 0;
+  border: 1px solid var(--edge);
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.compare .active {
+  background: var(--soft);
+  border-color: #739aff;
+  color: var(--blue);
+}
+.caption {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.digits button {
+  display: none;
+}
+.digits output {
+  display: block;
+  font:
+    600 32px/1.4 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  text-align: right;
+  letter-spacing: -1px;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 16px 0 12px;
+}
+.keys button {
+  box-shadow: 0 2px 0 #e7ebf3;
+  min-height: 48px;
+  font-weight: 500;
+  font-size: 21px;
+}
+.keys button:nth-last-child(3),
+.keys button.try {
+  font-size: 15px;
+  padding: 6px;
+}
+.keys .try {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.keys .try:active {
+  background: #0632c4;
+}
+.trace {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.trace strong {
+  display: inline;
+  font-size: 15px;
+  margin-left: 9px;
+  letter-spacing: 0;
+  color: #1f2430;
+}
+.options {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+.options button {
+  align-items: flex-start;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 16px;
+  gap: 12px;
+}
+.options button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--soft);
+  color: var(--blue);
+}
+.options p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid #abb4c6;
+  margin-top: 2px;
+  background: white;
+}
+[aria-pressed="true"] i {
+  border: 5px solid var(--blue);
+}
+.recommend {
+  padding: 22px 0 13px;
+  border-top: 1px solid var(--edge);
+}
+h3 {
+  font:
+    600 23px/1.4 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  margin: 6px 0 12px;
+}
+.tabs {
+  padding: 0 22px;
+  border-bottom: 1px solid var(--edge);
+  gap: 22px;
+}
+.tabs button {
+  padding: 12px 0;
+}
+.details pre {
+  padding: 16px 24px;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #263a59;
+  font:
+    14px/1.7 ui-monospace,
+    monospace;
+}
+footer {
+  margin-top: 16px;
+}
+footer a {
+  white-space: nowrap;
+}
+.customers input,
+select {
+  width: 100%;
+  margin: 12px 0;
+}
+.customers [role="listbox"] {
+  display: grid;
+  gap: 6px;
+}
+.customers button[aria-selected="true"] {
+  background: var(--blue);
+  color: white;
+}
+.customers p {
+  margin: 10px 0;
+}
+@media (max-width: 780px) {
+  article {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    border: 0;
+    border-top: 1px solid var(--edge);
+  }
+  section,
+  aside {
+    padding: 18px;
+  }
+  nav span {
+    display: none;
+  }
+  nav button {
+    padding: 5px;
+  }
+  .tabs {
+    gap: 14px;
+    padding: 0 14px;
+  }
+  .compare > div {
+    padding: 10px;
+  }
+  .digits output {
+    font-size: 25px;
+  }
+  .switch {
+    gap: 16px;
+  }
+  .switch button {
+    font-size: 15px;
+  }
+  .customers input,
+  select {
+    padding: 5px;
+  }
+  .keys button.try {
+    font-size: 13px;
+  }
+  .tabs > svg {
+    display: none;
+  }
+  .compare {
+    gap: 8px;
+  }
+  nav strong {
+    font-size: 18px;
+  }
+  main {
+    padding-top: 0;
+  }
+  article {
+    margin-top: 10px;
+  }
+}

@@ -1,5 +1,9 @@
 # Reuse Lens
 
+**[在线体验 Demo](https://coolqi.github.io/reuse-lens/) · [Live playground](https://coolqi.github.io/reuse-lens/#en)**
+
+用同一个数字键盘对比首次覆盖与追加输入，或试试跨搜索多选。页面使用真实 React 组件和构建时提取的 API，不调用模型。
+
 **让 AI 编程助手先查项目里已有的 React 组件，再决定怎么写。**
 
 Reuse Lens 面向使用 React 和 TypeScript 的前端团队。本地只读 MCP 服务查找候选组件，核对当前项目能导入的组件和可用属性。[配套 Skill](skills/component-reuse/SKILL.md) 引导 AI 结合项目规范和真实用例，判断该直接复用、组合现有组件，还是先向开发者确认缺少的能力。
@@ -28,6 +32,10 @@ pnpm check
 ```
 
 The demo launches the compiled server over stdio, queries the installed Ant Design version and prints evidence for the two controls. It does not call a model. The check command compiles both projects and runs parser, protocol, interaction and scoring tests. Compare [Ant Design Select](examples/public-library/CustomerSearch.tsx) with a [local picker](examples/custom-library/CustomerSearch.tsx) that uses different props for the same selection task. Both use local filtering, not remote requests.
+
+## Build the online playground
+
+Run `pnpm run build:demo` and serve `dist/playground/` with a static HTTP server. The playground uses real React controls and a build-time API snapshot. Scenarios are predefined; no AI service or project access is required.
 
 ## Connect a coding agent
 
