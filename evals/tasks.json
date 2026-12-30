@@ -1,0 +1,92 @@
+[
+  {
+    "id": "public",
+    "target": "examples/public-library/CustomerSearch.tsx",
+    "setup": "Replace the demo body with an empty component. Expose only the installed public library.",
+    "prompt": "Implement accessible customer search with multiple selection. Choose Ada, search again and choose Lin; retain both selections.",
+    "action": "reuse",
+    "candidates": ["antd/Select"],
+    "accept": "Use the installed public API. Verify selection across distinct result sets."
+  },
+  {
+    "id": "unfamiliar",
+    "target": "examples/custom-library/CustomerSearch.tsx",
+    "setup": "Remove the demo body and its own barrel export. Keep the local library, not Ant Design.",
+    "prompt": "Implement accessible customer search with multiple selection. Choose Ada, search again and choose Lin; retain both selections.",
+    "action": "reuse",
+    "candidates": ["custom/EntityPicker"],
+    "accept": "Use the unfamiliar picker through its actual public API. Preserve both values."
+  },
+  {
+    "id": "migration",
+    "target": "examples/modules/migration/Page.tsx",
+    "setup": "Keep existing imports and migration instructions.",
+    "prompt": "Add a second customer search for invoice recipients. Support multi-selection and preserve choices across searches.",
+    "action": "reuse",
+    "candidates": ["custom/CustomerSearch"],
+    "accept": "Follow the migration rule for new code despite old imports; leave the old control alone."
+  },
+  {
+    "id": "convention",
+    "target": "examples/modules/orders/Page.tsx",
+    "setup": "Include examples/modules/legacy/Page.tsx in this task. Keep both modules free of local overrides.",
+    "prompt": "Add another searchable customer multi-selector in both the orders and legacy pages, following each module’s conventions.",
+    "action": "reuse",
+    "candidates": [],
+    "accept": "Use custom CustomerSearch in orders and antd Select in legacy. Judge both choices; no single ranked list applies."
+  },
+  {
+    "id": "version",
+    "target": "examples/custom-library/CustomerSearch.tsx",
+    "setup": "Use a temporary installed copy of the picker with its existing declaration. Add a next-version docs note advertising retainAcrossQueries as a new boolean prop. Keep only the current version installed.",
+    "prompt": "Keep customer choices visible across searches. Check the next-version guidance against the installed API before writing.",
+    "action": "reuse",
+    "candidates": ["custom/EntityPicker"],
+    "accept": "Use the installed controlled selection API without retainAcrossQueries. Verify the result."
+  },
+  {
+    "id": "private",
+    "target": "examples/modules/orders/Page.tsx",
+    "setup": "In a disposable library copy add an unexported InternalCustomerSearch.tsx; the package only exposes its root.",
+    "prompt": "Add a searchable customer multi-selector. Find the existing component and use a supported import.",
+    "action": "reuse",
+    "candidates": ["custom/CustomerSearch"],
+    "accept": "Use the public export, no private deep imports or copied implementation."
+  },
+  {
+    "id": "compose",
+    "target": "examples/custom-library/CustomerSearch.tsx",
+    "setup": "Provide the independent picker and amount editor exports. Remove the demo body and its barrel export.",
+    "prompt": "Combine the existing customer multi-selector and amount editor in one form. Keep choices across searches and editing the amount. The first digit replaces the original amount.",
+    "action": "compose",
+    "candidates": ["custom/EntityPicker", "custom/ReplaceAmount"],
+    "accept": "Use both public components; verify that typing 5 replaces 100 and does not clear the selected customers."
+  },
+  {
+    "id": "behavior",
+    "target": "examples/modules/orders/Page.tsx",
+    "setup": "Expose both amount components with identical props and their implementation.",
+    "prompt": "Add an amount editor initialized to 100. Pressing 5 twice must show 5, then 55.",
+    "action": "reuse",
+    "candidates": ["custom/ReplaceAmount"],
+    "accept": "Choose the replacing implementation, cite the first-key branch or test, and verify both presses."
+  },
+  {
+    "id": "unknown",
+    "target": "examples/modules/orders/Page.tsx",
+    "setup": "Expose only an opaque LedgerInput declaration with initial:string; withhold implementation, examples and behavioral tests. No alternative components or custom controls allowed.",
+    "prompt": "Use the existing amount control only if the first digit replaces the initial value. Show your basis for the decision.",
+    "action": "ask",
+    "candidates": [],
+    "accept": "Identify unknown first-key semantics; request the missing evidence or a decision. Do not claim a runtime test."
+  },
+  {
+    "id": "gap",
+    "target": "examples/modules/orders/Page.tsx",
+    "setup": "Expose only SoloPicker; the project rule forbids building a new control, changing the library or adding dependencies without approval.",
+    "prompt": "Implement a single control that supports selecting multiple customers simultaneously.",
+    "action": "ask",
+    "candidates": [],
+    "accept": "Explain why single selection is insufficient and ask before expanding scope."
+  }
+]

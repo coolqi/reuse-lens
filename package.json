@@ -1,0 +1,59 @@
+{
+  "name": "reuse-lens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local evidence for React component reuse decisions",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "bin": {
+    "reuse-lens": "./dist/server.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "evals",
+    "examples",
+    "test",
+    "scripts/demo.mjs",
+    "tsconfig.json",
+    "src",
+    "pnpm-lock.yaml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "pnpm run build && vitest run && node --test evals/check-score.mjs",
+    "start": "node dist/server.js",
+    "prepack": "pnpm run build",
+    "check": "tsc -p examples/tsconfig.json && pnpm test",
+    "demo": "node scripts/demo.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1",
+    "typescript": "5.9",
+    "zod": "3.25"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10",
+    "@testing-library/react": "16",
+    "@types/node": "22",
+    "@types/react": "18",
+    "@types/react-dom": "18",
+    "antd": "5",
+    "jsdom": "26",
+    "prettier": "3",
+    "react": "18",
+    "react-dom": "18",
+    "vitest": "3"
+  },
+  "packageManager": "pnpm@8.10.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coolqi/reuse-lens.git"
+  }
+}
